@@ -4,15 +4,15 @@ import { Star4, Star5, Sparkle, HeartDoodle } from './Doodles';
 import { supabase } from '../supabaseClient';
 
 const DEFAULT_FALLBACK_ARTWORKS = [
-  { id: '1', title: 'Intricate Script', category: 'Letters', description: 'Fluid calligraphic curves with custom black ink.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.48 PM.jpeg', likes: 24, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '2', title: 'Elegant Cursive', category: 'Letters', description: 'Traditional copperplate nib work on vintage cream paper.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.54 PM.jpeg', likes: 42, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '3', title: 'Modern Ink Doodles', category: 'Doodles', description: 'Abstract ink shapes and expressive stroke play.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.56 PM-2.jpeg', likes: 18, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '4', title: 'Traditional Blackletter', category: 'Letters', description: 'Gothic textura quadrata study.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.56 PM.jpeg', likes: 35, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '5', title: 'Artistic Flourish', category: 'Experiments', description: 'Brush pen flourish composition.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.57 PM.jpeg', likes: 29, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '6', title: 'Bold Strokes', category: 'Doodles', description: 'Heavy black ink contrast experiment.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.58 PM-3.jpeg', likes: 31, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '7', title: 'Detailed Composition', category: 'Experiments', description: 'Layered ink and watercolor study.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.59 PM-2.jpeg', likes: 50, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '8', title: 'Dynamic Letters', category: 'Letters', description: 'Expressive lettering composition.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.59 PM-3.jpeg', likes: 22, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '9', title: 'Monoline Script', category: 'Letters', description: 'Clean uniform stroke lettering.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.35.00 PM-3.jpeg', likes: 19, created_at: '2026-04-20T12:00:00.000Z' },
+  { id: '1', title: 'Intricate Script', category: 'Letters', description: 'Fluid calligraphic curves with custom black ink.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.48 PM.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
+  { id: '2', title: 'Elegant Cursive', category: 'Letters', description: 'Traditional copperplate nib work on vintage cream paper.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.54 PM.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
+  { id: '3', title: 'Modern Ink Doodles', category: 'Doodles', description: 'Abstract ink shapes and expressive stroke play.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.56 PM-2.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
+  { id: '4', title: 'Traditional Blackletter', category: 'Letters', description: 'Gothic textura quadrata study.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.56 PM.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
+  { id: '5', title: 'Artistic Flourish', category: 'Experiments', description: 'Brush pen flourish composition.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.57 PM.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
+  { id: '6', title: 'Bold Strokes', category: 'Doodles', description: 'Heavy black ink contrast experiment.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.58 PM-3.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
+  { id: '7', title: 'Detailed Composition', category: 'Experiments', description: 'Layered ink and watercolor study.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.59 PM-2.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
+  { id: '8', title: 'Dynamic Letters', category: 'Letters', description: 'Expressive lettering composition.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.59 PM-3.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
+  { id: '9', title: 'Monoline Script', category: 'Letters', description: 'Clean uniform stroke lettering.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.35.00 PM-3.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
 ];
 
 const Gallery = ({ onSelectArtwork }) => {
@@ -123,7 +123,7 @@ const Gallery = ({ onSelectArtwork }) => {
               const imgSrc = art.image_url || art.image || '/gallery/WhatsApp Image 2026-04-20 at 1.34.48 PM.jpeg';
               const tiltClass = tilts[index % tilts.length];
               const isLiked = !!likedMap[art.id];
-              const baseLikes = art.likes || 15 + (index * 7) % 30;
+              const baseLikes = art.likes || 0;
               const currentLikes = baseLikes + (isLiked ? 1 : 0);
 
               return (
