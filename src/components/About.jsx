@@ -21,11 +21,11 @@ const About = () => {
               <PaperClipDoodle className="absolute -top-4 right-8 w-6 h-10 text-stone-500 z-20" />
               <div className="tape-strip-left" />
 
-              <div className="aspect-[3/4] bg-[#f8f5ee] overflow-hidden border border-stone-200 flex items-center justify-center p-6">
+              <div className="aspect-[3/4] bg-stone-100 overflow-hidden border border-stone-200">
                 <img 
-                  src="/logo.jpg" 
-                  alt="Isham's Art Space emblem" 
-                  className="w-full h-full object-contain mix-blend-multiply"
+                  src="/gallery/WhatsApp Image 2026-04-20 at 1.34.54 PM.jpeg" 
+                  alt="Artist pen study" 
+                  className="w-full h-full object-cover"
                 />
               </div>
 
