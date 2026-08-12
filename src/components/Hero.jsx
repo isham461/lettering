@@ -61,15 +61,15 @@ const Hero = () => {
           <div className="absolute top-2 right-4 sm:right-8 w-64 sm:w-72 bg-white p-3 shadow-md rounded-sm border border-stone-200 transform rotate-6 hover:rotate-2 transition-transform duration-500">
             {/* Masking tape on top corner */}
             <div className="tape-strip-right" />
-            <div className="aspect-[4/5] bg-stone-100 overflow-hidden">
+            <div className="aspect-[4/5] bg-[#f8f5ee] overflow-hidden flex items-center justify-center p-4 border border-stone-200">
               <img
-                src="/gallery/WhatsApp Image 2026-04-20 at 1.34.56 PM.jpeg"
-                alt="Lettering preview"
-                className="w-full h-full object-cover"
+                src="/logo.jpg"
+                alt="Brand logo emblem"
+                className="w-full h-full object-contain mix-blend-multiply"
               />
             </div>
             <p className="font-hand text-center text-lg font-bold text-stone-800 mt-2">
-              Blackletter Study
+              Ink & Calligraphy
             </p>
           </div>
 
@@ -77,19 +77,19 @@ const Hero = () => {
           <div className="relative z-10 w-72 sm:w-80 bg-white p-4 shadow-xl rounded-sm border border-stone-200 transform -rotate-3 hover:rotate-0 transition-transform duration-500">
             {/* Masking tape on top */}
             <div className="tape-strip-top" />
-            <div className="aspect-[4/5] bg-stone-100 overflow-hidden border border-stone-200/80">
+            <div className="aspect-[4/5] bg-[#f8f5ee] overflow-hidden border border-stone-200/80 flex items-center justify-center p-6">
               <img
-                src="/gallery/WhatsApp Image 2026-04-20 at 1.34.54 PM.jpeg"
-                alt="Featured lettering"
-                className="w-full h-full object-cover"
+                src="/logo.jpg"
+                alt="Isham's Art Space emblem"
+                className="w-full h-full object-contain mix-blend-multiply"
               />
             </div>
             <div className="mt-3 flex justify-between items-center px-1">
               <p className="font-hand text-2xl font-bold text-stone-900">
-                Fresh Ink Stroke ✨
+                Isham's Art Space ✨
               </p>
               <span className="font-architect text-xs font-bold text-stone-500 border border-stone-300 px-2 py-0.5 rounded-xs">
-                #001
+                EST. 2023
               </span>
             </div>
           </div>

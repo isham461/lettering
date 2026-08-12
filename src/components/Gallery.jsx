@@ -1,25 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { RefreshCw, Loader2 } from 'lucide-react';
-import { Star4, Star5, Sparkle, HeartDoodle } from './Doodles';
+import { RefreshCw, Loader2, Image as ImageIcon } from 'lucide-react';
+import { Star4, Star5, Sparkle } from './Doodles';
 import { supabase } from '../supabaseClient';
-
-const DEFAULT_FALLBACK_ARTWORKS = [
-  { id: '1', title: 'Intricate Script', category: 'Letters', description: 'Fluid calligraphic curves with custom black ink.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.48 PM.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '2', title: 'Elegant Cursive', category: 'Letters', description: 'Traditional copperplate nib work on vintage cream paper.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.54 PM.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '3', title: 'Modern Ink Doodles', category: 'Doodles', description: 'Abstract ink shapes and expressive stroke play.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.56 PM-2.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '4', title: 'Traditional Blackletter', category: 'Letters', description: 'Gothic textura quadrata study.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.56 PM.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '5', title: 'Artistic Flourish', category: 'Experiments', description: 'Brush pen flourish composition.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.57 PM.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '6', title: 'Bold Strokes', category: 'Doodles', description: 'Heavy black ink contrast experiment.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.58 PM-3.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '7', title: 'Detailed Composition', category: 'Experiments', description: 'Layered ink and watercolor study.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.59 PM-2.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '8', title: 'Dynamic Letters', category: 'Letters', description: 'Expressive lettering composition.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.34.59 PM-3.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
-  { id: '9', title: 'Monoline Script', category: 'Letters', description: 'Clean uniform stroke lettering.', image_url: '/gallery/WhatsApp Image 2026-04-20 at 1.35.00 PM-3.jpeg', likes: 0, created_at: '2026-04-20T12:00:00.000Z' },
-];
 
 const Gallery = ({ onSelectArtwork }) => {
   const [artworks, setArtworks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('All');
-  const [likedMap, setLikedMap] = useState({});
 
   const fetchArtworks = async () => {
     setLoading(true);
@@ -29,14 +16,15 @@ const Gallery = ({ onSelectArtwork }) => {
         .select('*')
         .order('created_at', { ascending: false });
 
-      if (error || !data || data.length === 0) {
-        setArtworks(DEFAULT_FALLBACK_ARTWORKS);
+      if (error) {
+        console.error('Fetch error:', error);
+        setArtworks([]);
       } else {
-        setArtworks(data);
+        setArtworks(data || []);
       }
     } catch (err) {
       console.error('Fetch error:', err);
-      setArtworks(DEFAULT_FALLBACK_ARTWORKS);
+      setArtworks([]);
     } finally {
       setLoading(false);
     }
@@ -46,15 +34,7 @@ const Gallery = ({ onSelectArtwork }) => {
     fetchArtworks();
   }, []);
 
-  const toggleLike = (e, artId) => {
-    e.stopPropagation();
-    setLikedMap((prev) => ({
-      ...prev,
-      [artId]: !prev[artId]
-    }));
-  };
-
-  const categories = ['All', 'Letters', 'Doodles', 'Experiments'];
+  const categories = ['All', ...Array.from(new Set(artworks.map((art) => art.category || 'Letters')))];
 
   const filteredArtworks = activeCategory === 'All'
     ? artworks
@@ -94,21 +74,23 @@ const Gallery = ({ onSelectArtwork }) => {
         </div>
 
         {/* Category Filter Pills */}
-        <div className="flex items-center space-x-3 overflow-x-auto pb-4 mb-12 no-scrollbar">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`font-architect text-xs font-bold tracking-wider uppercase px-5 py-2.5 rounded-sm transition-all whitespace-nowrap ${
-                activeCategory === cat
-                  ? 'bg-stone-900 text-white border-2 border-stone-950 shadow-[3px_3px_0px_0px_rgba(0,0,0,0.85)]'
-                  : 'bg-white text-stone-700 border-2 border-stone-300 hover:border-stone-800 shadow-xs'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+        {categories.length > 1 && (
+          <div className="flex items-center space-x-3 overflow-x-auto pb-4 mb-12 no-scrollbar">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`font-architect text-xs font-bold tracking-wider uppercase px-5 py-2.5 rounded-sm transition-all whitespace-nowrap ${
+                  activeCategory === cat
+                    ? 'bg-stone-900 text-white border-2 border-stone-950 shadow-[3px_3px_0px_0px_rgba(0,0,0,0.85)]'
+                    : 'bg-white text-stone-700 border-2 border-stone-300 hover:border-stone-800 shadow-xs'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Loading Skeleton */}
         {loading ? (
@@ -120,11 +102,8 @@ const Gallery = ({ onSelectArtwork }) => {
           /* Polaroid Grid */
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
             {filteredArtworks.map((art, index) => {
-              const imgSrc = art.image_url || art.image || '/gallery/WhatsApp Image 2026-04-20 at 1.34.48 PM.jpeg';
+              const imgSrc = art.image_url || art.image || '/logo.jpg';
               const tiltClass = tilts[index % tilts.length];
-              const isLiked = !!likedMap[art.id];
-              const baseLikes = art.likes || 0;
-              const currentLikes = baseLikes + (isLiked ? 1 : 0);
 
               return (
                 <div 
@@ -136,47 +115,34 @@ const Gallery = ({ onSelectArtwork }) => {
                   <div className={index % 2 === 0 ? "tape-strip-top" : "tape-strip-left"} />
 
                   {/* Photo Frame */}
-                  <div className="aspect-[4/5] bg-stone-100 overflow-hidden border border-stone-200/80 relative">
+                  <div className="aspect-[4/5] bg-stone-100 overflow-hidden border border-stone-200/80 relative flex items-center justify-center">
                     <img 
                       src={imgSrc} 
                       alt={art.title} 
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       onError={(e) => {
-                        e.target.src = '/gallery/WhatsApp Image 2026-04-20 at 1.34.48 PM.jpeg';
+                        e.target.src = '/logo.jpg';
                       }}
                     />
                     
                     {/* Category Stamp Badge */}
-                    <span className="absolute top-3 left-3 bg-[#fef08a] border border-amber-300 text-stone-900 font-architect text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 shadow-xs">
-                      {art.category || 'Letters'}
-                    </span>
+                    {art.category && (
+                      <span className="absolute top-3 left-3 bg-[#fef08a] border border-amber-300 text-stone-900 font-architect text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 shadow-xs">
+                        {art.category}
+                      </span>
+                    )}
                   </div>
 
-                  {/* Polaroid Handwritten Caption Footer */}
-                  <div className="mt-4 pt-1 flex items-end justify-between">
-                    <div>
-                      <h3 className="font-hand text-2xl font-bold text-stone-900 leading-tight">
-                        {art.title}
-                      </h3>
-                      {art.description && (
-                        <p className="font-sans text-xs text-stone-600 line-clamp-1 mt-0.5 font-light">
-                          {art.description}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Like Counter Button */}
-                    <button
-                      onClick={(e) => toggleLike(e, art.id)}
-                      className={`font-architect text-xs font-bold flex items-center space-x-1 border px-2.5 py-1 rounded-sm transition-all ${
-                        isLiked 
-                          ? 'bg-rose-100 border-rose-400 text-rose-600 scale-105' 
-                          : 'bg-stone-50 border-stone-300 text-stone-600 hover:border-stone-500'
-                      }`}
-                    >
-                      <HeartDoodle filled={isLiked} className={isLiked ? 'text-rose-500' : 'text-stone-500'} />
-                      <span>{currentLikes}</span>
-                    </button>
+                  {/* Polaroid Title & Caption Only (No Like Count) */}
+                  <div className="mt-4 pt-1">
+                    <h3 className="font-hand text-2xl font-bold text-stone-900 leading-tight">
+                      {art.title}
+                    </h3>
+                    {art.description && (
+                      <p className="font-sans text-xs text-stone-600 line-clamp-2 mt-1 font-light leading-relaxed">
+                        {art.description}
+                      </p>
+                    )}
                   </div>
 
                 </div>
@@ -186,8 +152,14 @@ const Gallery = ({ onSelectArtwork }) => {
         )}
 
         {!loading && filteredArtworks.length === 0 && (
-          <div className="text-center py-16 bg-white border-2 border-dashed border-stone-300 p-8 shadow-sm">
-            <p className="font-hand text-2xl text-stone-600">No artwork found in this sketchbook section.</p>
+          <div className="text-center py-20 bg-white border-2 border-dashed border-stone-300 p-8 shadow-sm rounded-sm max-w-lg mx-auto">
+            <div className="w-16 h-16 rounded-full bg-stone-100 border border-stone-300 flex items-center justify-center mx-auto mb-4 text-stone-500">
+              <ImageIcon size={28} />
+            </div>
+            <h3 className="font-hand text-3xl font-bold text-stone-900 mb-2">Sketchbook Empty</h3>
+            <p className="font-architect text-sm text-stone-600 leading-relaxed">
+              No artwork has been published yet. Log into the Admin Dashboard to publish your first piece whenever you are ready!
+            </p>
           </div>
         )}
 
